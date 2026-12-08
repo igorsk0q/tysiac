@@ -1,6 +1,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Tysiąc Legends</title>
 <style>
+[hidden]{display:none!important}
 :root{--ink:#fff;--dim:rgba(255,255,255,.72);--gold:#ffd166;--skin:#ffb74d;--bgA:#1e3a8a;--bgB:#0b1026;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
@@ -210,6 +211,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 
+<script>
+// Diagnostyka: pokazuje błędy na ekranie (także błędy składni w głównym skrypcie).
+window.addEventListener('error', function (e) {
+  var d = document.createElement('pre');
+  d.style.cssText = 'position:fixed;inset:0;z-index:99;margin:0;padding:24px;background:#2a0000;color:#fff;font:13px/1.4 monospace;white-space:pre-wrap;overflow:auto';
+  d.textContent = 'BŁĄD: ' + (e.message || e.error) + '\n' + (e.filename || '') + ' linia ' + (e.lineno || '?');
+  document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(d); });
+  if (document.body) document.body.appendChild(d);
+});
+window.addEventListener('unhandledrejection', function (e) {
+  var d = document.createElement('pre');
+  d.style.cssText = 'position:fixed;inset:0;z-index:99;margin:0;padding:24px;background:#2a0000;color:#fff;font:13px/1.4 monospace;white-space:pre-wrap;overflow:auto';
+  d.textContent = 'BŁĄD (promise): ' + (e.reason && e.reason.message || e.reason);
+  if (document.body) document.body.appendChild(d);
+});
+</script>
 <div id="app"><div id="view"></div></div>
 
 <nav><div class="glass"><div class="in">
