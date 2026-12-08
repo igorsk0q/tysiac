@@ -1,0 +1,820 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Tysiąc Legends</title>
+<style>
+:root{--ink:#fff;--dim:rgba(255,255,255,.72);--gold:#ffd166;--skin:#ffb74d;--bgA:#1e3a8a;--bgB:#0b1026;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{color:var(--ink);font:15px/1.4 "SF Pro Text",Inter,system-ui,-apple-system,sans-serif;background:#0b1026;overflow-x:hidden;
+  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:-15%;z-index:-1;filter:blur(40px) saturate(140%);
+  background:radial-gradient(38% 38% at 18% 22%,#3b82f6aa,transparent 70%),radial-gradient(40% 40% at 84% 30%,#c026d3aa,transparent 70%),
+  radial-gradient(45% 45% at 50% 92%,#14b8a6aa,transparent 70%),#0b1026;animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(4%,-3%) scale(1.08) rotate(4deg)}}
+#app{max-width:480px;margin:0 auto;padding-bottom:124px}
+h1{font:800 30px/1.05 system-ui,sans-serif;margin:14px 4px 6px;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 2px 18px #0006}
+h2{margin:0 0 10px;font:800 20px/1.2 system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 4px 14px;color:var(--dim)}
+.coins{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+/* liquid glass */
+.glass{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,.06) 55%,rgba(255,255,255,.12));
+  backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
+  border:1px solid rgba(255,255,255,.32);border-radius:26px;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.08),0 22px 50px -12px rgba(0,0,0,.5);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.18) 42%,transparent 55%);transform:translateX(-120%);animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.panel{padding:16px;margin-bottom:14px}
+.mode{display:block;width:100%;text-align:left;border:0;padding:20px;margin-bottom:14px;color:#fff;font:inherit;cursor:pointer;
+  background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 40%,#000));transition:transform .2s}
+.mode:active{transform:scale(.97)}
+.mode b{display:block;font-size:24px;font-weight:900}
+.mode span{opacity:.9;font-size:13px}
+.btn{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.08));color:#fff;
+  border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:12px 18px;font:700 15px system-ui,sans-serif;cursor:pointer;
+  backdrop-filter:blur(14px);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 8px 20px -8px #0008;transition:transform .15s,filter .2s}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:scale(.95)}
+.btn.gold{background:linear-gradient(160deg,#ffe9a0,#f5a623 70%);color:#2a1800;border-color:rgba(255,255,255,.7)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+input,select{background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:11px 12px;font:inherit;width:100%}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.row>.btn{flex:0 0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* karty w menu */
+.ct{border-radius:22px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 30%,#000));box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 14px 30px -12px #0009}
+.ct.sel{outline:3px solid #fff;outline-offset:2px}
+.ct .em{font-size:40px;filter:drop-shadow(0 4px 6px #0006);transition:transform .4s}
+.ct:hover .em{transform:scale(1.15) rotate(-6deg)}
+.ct small{opacity:.85}
+.bar{height:7px;border-radius:4px;background:#0006;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffe38a,#f5a623);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.stars{color:var(--gold);min-height:18px;text-shadow:0 0 10px #ffd16688}
+.lg{display:flex;align-items:center;gap:12px;padding:11px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
+.lg.on{color:var(--gold);font-weight:800}
+.lg span{margin-left:auto;color:var(--dim);font-size:13px}
+.em-anim{display:inline-block}
+.stat{padding:14px;text-align:center;border-radius:22px}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--dim)}
+.bgrow{display:flex;align-items:center;gap:12px;padding:8px 0}
+.bgrow i{width:46px;height:46px;border-radius:14px;box-shadow:inset 0 1px 1px #fff8}
+.bgrow span{flex:1}
+.bgrow small{color:var(--dim)}
+.err{color:#ff8a80;min-height:18px;font-size:13px}
+.rules{color:var(--dim);font-size:13px;margin:0 4px 14px}
+/* nav - pływający glass */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(456px,calc(100% - 28px));z-index:5}
+nav .glass{border-radius:30px}
+nav .in{display:flex;padding:6px}
+nav button{flex:1;background:none;border:0;color:var(--dim);padding:8px 0;font:700 11px system-ui,sans-serif;cursor:pointer;border-radius:22px;transition:all .3s}
+nav button.on{color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.08));box-shadow:inset 0 1px 1px #fff9}
+nav i{display:block;font-style:normal;font-size:20px;line-height:1.3;transition:transform .3s}
+nav button.on i{transform:translateY(-2px) scale(1.12)}
+/* gra */
+#game{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;overflow:hidden;
+  padding:env(safe-area-inset-top,0px) max(14px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(14px,env(safe-area-inset-left,0px));
+  background:radial-gradient(60% 50% at 50% 0%,color-mix(in srgb,var(--bgA) 80%,#fff3),transparent),linear-gradient(var(--bgA),var(--bgB))}
+#game::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 110%,#000a,transparent)}
+.ghead{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:800;position:relative;z-index:1}
+.ghead span{flex:1;text-align:center;text-shadow:0 2px 10px #0008}
+.ghead .btn{padding:8px 12px;border-radius:14px}
+#gbody{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;z-index:1}
+.seats{display:flex;gap:8px;justify-content:space-around}
+.seat{flex:1;min-width:0;text-align:center;padding:10px 6px 8px;border-radius:22px;position:relative}
+.seat.turn{box-shadow:0 0 0 2px #ffd166aa,0 0 26px #ffd16655}
+.seat .av{width:46px;height:46px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:24px;
+  background:radial-gradient(circle at 35% 30%,#fff8,transparent 60%),linear-gradient(150deg,#ffffff33,#0005);border:1px solid #fff6;box-shadow:0 6px 14px #0006}
+.seat .bub{position:absolute;top:-26px;left:50%;transform:translateX(-50%);min-height:38px;font-size:30px;pointer-events:none;white-space:nowrap}
+.seat b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;font-size:14px}
+.seat small{color:var(--gold);font-variant-numeric:tabular-nums;display:block;font-weight:700}
+.seat em{font-style:normal;color:var(--dim);font-size:12px;display:block;min-height:16px}
+.dealer{color:var(--gold)}
+.felt{flex:1;margin:14px 2px 10px;border-radius:200px 200px 40px 40px/140px 140px 40px 40px;position:relative;min-height:170px;
+  background:radial-gradient(ellipse at 50% 20%,#2f8f66,#0f4a36 60%,#082b20);
+  box-shadow:inset 0 0 0 10px #4a2e14,inset 0 0 0 12px #c9913f55,inset 0 30px 80px #0009,0 20px 40px -10px #000c;
+  display:flex;align-items:center;justify-content:space-around;padding:12px}
+.felt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 6px);pointer-events:none}
+.slot{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:1}
+.slot small{opacity:.75;font-size:12px}
+.card{width:66px;height:96px;border-radius:10px;position:relative;flex:0 0 auto;user-select:none;overflow:hidden;color:#1a1a1a;
+  background:linear-gradient(158deg,#ffffff 0%,#fbf6e9 45%,#eadfc3 100%);
+  box-shadow:inset 0 0 0 1px #0002,inset 0 2px 0 #fff,0 2px 0 #cdbf9a,0 10px 18px -6px rgba(0,0,0,.6);
+  transition:transform .25s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s}
+.card::before{content:"";position:absolute;inset:4px;border-radius:7px;border:1.5px solid color-mix(in srgb,currentColor 35%,transparent);pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#fff9 48%,transparent 58%);transform:translateX(-110%);transition:transform .8s}
+.card:hover::after{transform:translateX(110%)}
+.card .ix{position:absolute;font:800 14px/1 Georgia,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;gap:1px}
+.card .ix.tl{top:6px;left:7px}
+.card .ix.br{bottom:6px;right:7px;transform:rotate(180deg)}
+.card .ix i{font-style:normal;font-size:13px}
+.card .pip{position:absolute;inset:0;display:grid;place-items:center;font-size:38px;filter:drop-shadow(0 2px 2px #0003)}
+.card .face{position:absolute;inset:18px 14px;border-radius:6px;display:grid;place-items:center;
+  background:linear-gradient(145deg,color-mix(in srgb,currentColor 18%,#fff),color-mix(in srgb,currentColor 35%,#fff));
+  border:1.5px solid color-mix(in srgb,currentColor 55%,transparent);font:900 34px/1 Georgia,serif;box-shadow:inset 0 2px 6px #fff8}
+.card.red{color:#c2262e}
+.card.blk{color:#16161c}
+.card.legal{cursor:pointer;box-shadow:inset 0 0 0 1px #0002,inset 0 2px 0 #fff,0 0 0 2px var(--skin),0 0 22px -2px var(--skin),0 12px 22px -6px #000a}
+.card.legal:hover{transform:translateY(-14px) rotate(-3deg)}
+.card.legal:active{transform:translateY(-8px) scale(.97)}
+.card.off{filter:saturate(.45) brightness(.72)}
+.card.in{animation:deal .6s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes deal{from{opacity:0;transform:translateY(-90px) scale(.5) rotate(-12deg)}to{opacity:1}}
+.card.pop{animation:pop .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-10deg)}}
+.card.sweep{animation:sweep .6s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes sweep{to{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.6) rotate(8deg)}}
+.card.ghost{background:none;box-shadow:none;border:2px dashed #fff3;width:66px;height:96px}
+.card.ghost::before,.card.ghost::after{display:none}
+.hand{display:flex;gap:4px;overflow-x:auto;padding:14px 4px 8px;min-width:0;scroll-snap-type:x proximity}
+.hand .card{scroll-snap-align:start}
+.hand::-webkit-scrollbar{display:none}
+.status{text-align:center;font-weight:800;min-height:24px;margin:2px 0 4px;text-shadow:0 2px 8px #000a}
+.status em{font-style:normal;color:var(--gold)}
+.bidbar{display:flex;gap:10px;justify-content:center;margin:6px 0}
+.bidbar .btn{min-width:130px;padding:14px 18px;font-size:17px}
+.ev{text-align:center;color:#ffe9a0;font-size:13px;margin:4px 10px;font-weight:600;min-height:18px;text-shadow:0 1px 6px #000}
+.bidinfo{text-align:center;color:var(--dim);font-size:13px}
+.emo-btn{align-self:flex-end;margin:4px 2px 12px;width:60px;height:60px;border-radius:50%;cursor:pointer;font-size:28px;
+  background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.06));backdrop-filter:blur(16px);border:1px solid #fff6;box-shadow:inset 0 1px 1px #fff9,0 10px 24px -6px #000c}
+/* emotki - animacje */
+.e-wig{animation:wig 1.6s ease-in-out infinite}
+.e-bob{animation:bob 1.4s ease-in-out infinite}
+.e-spin{animation:spin 3s linear infinite}
+.e-pulse{animation:pulse 1.2s ease-in-out infinite}
+.e-shake{animation:shake .5s ease-in-out infinite}
+.e-glow{animation:glow 1.8s ease-in-out infinite}
+.e-flip{animation:flip 2.2s ease-in-out infinite}
+.e-wobble{animation:wobble 1.6s ease-in-out infinite}
+.e-sparkle{animation:sparkle 1.6s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #ffd166)}50%{filter:drop-shadow(0 0 12px #ffd166)}}
+@keyframes flip{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}
+@keyframes wobble{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+@keyframes sparkle{0%,100%{filter:hue-rotate(0) drop-shadow(0 0 6px #fff9)}50%{filter:hue-rotate(160deg) drop-shadow(0 0 14px #fff)}}
+.bub-in{animation:bubin .4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes bubin{from{opacity:0;transform:translate(-50%,10px) scale(.3)}}
+/* grafika kart */
+.sv{width:44px;height:44px;filter:drop-shadow(0 3px 4px #0005);display:block}
+.card .pip{display:grid;place-items:center}
+.card::marker{content:none}
+/* emotki w dymku - większe, z poświatą */
+.seat .bub .em-anim{font-size:48px;filter:drop-shadow(0 0 10px #ffd166aa) drop-shadow(0 4px 6px #0008)}
+.seat .bub .bub-in{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid #fff5}
+/* menu emotek - ekskluzywne kafelki */
+.emos .etile{width:76px;height:76px;border-radius:24px;border:2px solid var(--ring);
+  background:radial-gradient(circle at 30% 22%,#fff6,transparent 55%),linear-gradient(160deg,color-mix(in srgb,var(--ring) 35%,#000),#050814);
+  box-shadow:0 0 22px -4px var(--ring),inset 0 1px 1px #fff8;font-size:42px;display:grid;place-items:center;cursor:pointer;position:relative;transition:transform .2s;padding:0}
+.emos .etile:active{transform:scale(.85)}
+.emos .etile.lock{opacity:.35;filter:grayscale(1);cursor:not-allowed;box-shadow:none}
+.emos .etile small{position:absolute;bottom:3px;right:5px;font-size:12px}
+/* efekt odblokowania prestiżu */
+#pfx{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden;animation:fade .3s both}
+.pfx-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#ffd166dd,#2a1a5cf2 55%,#0b1026)}
+.pfx-bg::before{content:"";position:absolute;left:50%;top:42%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;
+  background:repeating-conic-gradient(from 0deg,#ffe38a33 0 9deg,transparent 9deg 18deg);animation:spin 16s linear infinite}
+.pfx-conf{position:absolute;inset:0;pointer-events:none}
+.pfx-conf i{position:absolute;top:-24px;left:var(--x);width:10px;height:16px;background:var(--c);border-radius:2px;animation:confetti 3.4s var(--d) cubic-bezier(.3,.1,.6,1) both}
+@keyframes confetti{to{transform:translate(0,115vh) rotate(var(--r))}}
+.pfx-card{width:184px;height:256px;border-radius:26px;background:linear-gradient(160deg,var(--c),#0b1026);border:2px solid #fff9;
+  box-shadow:0 0 70px var(--c),inset 0 1px 1px #fff9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  position:relative;z-index:1;animation:flipIn 1s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes flipIn{from{opacity:0;transform:perspective(700px) rotateY(180deg) scale(.4)}}
+.pfx-emo{font-size:88px;filter:drop-shadow(0 8px 14px #0008);animation:bob 1.6s ease-in-out infinite}
+.pfx-name{font-weight:800;font-size:18px;text-shadow:0 2px 8px #000}
+.pfx-title{position:relative;z-index:1;font:900 46px/1 system-ui,sans-serif;color:#fff;letter-spacing:.05em;
+  text-shadow:0 0 24px #ffd166,0 0 60px #ffb300,0 4px 20px #000;animation:titleIn .8s .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes titleIn{from{opacity:0;transform:scale(2.4);filter:blur(10px)}}
+.pfx-stars{position:relative;z-index:1;display:flex;gap:10px;font-size:42px}
+.pfx-stars span{animation:starIn .5s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 0 14px #ffd166)}
+@keyframes starIn{from{opacity:0;transform:scale(3) rotate(-90deg)}}
+.pfx-go{position:relative;z-index:1;margin-top:10px;padding:14px 32px;font-size:17px}
+/* modal / toast */
+#modal{position:fixed;inset:0;background:rgba(5,8,20,.55);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;animation:fade .25s both}
+@keyframes fade{from{opacity:0}}
+#modal .box{padding:22px;max-width:360px;width:100%;white-space:pre-line;animation:rise .35s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.emos{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.emos button{font-size:36px;background:none;border:0;cursor:pointer;transition:transform .15s}
+.emos button:active{transform:scale(.8)}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);opacity:0;transition:.3s cubic-bezier(.2,.9,.3,1.2);z-index:60;pointer-events:none;white-space:nowrap;padding:12px 18px;border-radius:18px}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+
+<div id="app"><div id="view"></div></div>
+
+<nav><div class="glass"><div class="in">
+  <button data-t="play" onclick="setTab('play')"><i>▶</i>Graj</button>
+  <button data-t="cards" onclick="setTab('cards')"><i>🃏</i>Karty</button>
+  <button data-t="ranked" onclick="setTab('ranked')"><i>🏆</i>Ranking</button>
+  <button data-t="stats" onclick="setTab('stats')"><i>📊</i>Staty</button>
+  <button data-t="settings" onclick="setTab('settings')"><i>⚙️</i>Ustaw.</button>
+</div></div></nav>
+
+<div id="game" hidden>
+  <div class="ghead"><button class="btn" onclick="exitGame()">✕</button><span id="gtitle"></span><span></span></div>
+  <div id="gbody"></div>
+</div>
+
+<div id="modal" hidden><div class="box glass"><h2 id="mtitle"></h2><div id="mbody"></div><div class="acts" id="mact"></div></div></div>
+<div id="toast" class="glass"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const KEY = 'tysiac_legends_web_v3';
+const SUITS = ['♥','♦','♣','♠'];
+const SUIT_NAMES = ['Czerwień','Karo','Trefl','Pik'];
+const RANKS = ['9','J','Q','K','10','A'];
+const PTS = [0,2,3,4,10,11];
+const MARR = [100,80,60,40];           // ♥ ♦ ♣ ♠ - wartości małżeństw (placeholder, do potwierdzenia)
+const CARDS = [
+  {id:'kielbaska',name:'Kot Kiełbaska',emoji:'🐱',pat:'Pasy',color:'#ff8a65',price:0,rar:0},
+  {id:'franek',name:'Zadymiarz Franek',emoji:'🔥',pat:'Płomienie',color:'#ff5252',price:200,rar:1},
+  {id:'zosia',name:'Lodowa Zosia',emoji:'❄️',pat:'Śnieżynki',color:'#4fc3f7',price:300,rar:1},
+  {id:'kazio',name:'Pancerny Kazio',emoji:'🛡️',pat:'Nity',color:'#90a4ae',price:400,rar:1},
+  {id:'ola',name:'Hakerka Ola',emoji:'💻',pat:'Matryca',color:'#66bb6a',price:600,rar:2},
+  {id:'bolo',name:'Dyskoteka Bolo',emoji:'🪩',pat:'Gwiazdy',color:'#ba68c8',price:800,rar:2},
+  {id:'wiktor',name:'Złotousty Wiktor',emoji:'🎤',pat:'Nuty',color:'#ffd54f',price:1200,rar:2},
+  {id:'krol',name:'Król Kart',emoji:'👑',pat:'Korona',color:'#ffb300',price:-1,rar:3},
+];
+const RARITY = ['Zwykła','Rzadka','Epicka','Legendarna'];
+const BGS = [
+  {id:'classic',name:'Klasyczne',a:'#1e5a43',b:'#07211a',price:0},
+  {id:'night',name:'Nocne niebo',a:'#1b2a4e',b:'#0b1026',price:150},
+  {id:'sunset',name:'Zachód słońca',a:'#f57c00',b:'#4a148c',price:250},
+  {id:'neon',name:'Neon',a:'#00bfa5',b:'#004d40',price:300},
+  {id:'lava',name:'Lawa',a:'#d32f2f',b:'#3e2723',price:350},
+  {id:'ice',name:'Lód',a:'#29b6f6',b:'#01579b',price:400},
+];
+// Rangi: 8 lig, Pro od 10000 elo. Progi elo dla kolejnych lig.
+const LEAGUES = [
+  {n:'Brąz',e:'🥉',c:'#b0713d',a:'e-bob',t:0},
+  {n:'Srebro',e:'🥈',c:'#b0bec5',a:'e-spin',t:1400},
+  {n:'Złoto',e:'🥇',c:'#ffd54f',a:'e-pulse',t:2800},
+  {n:'Diament',e:'💎',c:'#4dd0e1',a:'e-shake',t:4300},
+  {n:'Mityczny',e:'🔮',c:'#ab47bc',a:'e-glow',t:5700},
+  {n:'Legendarny',e:'🌟',c:'#ff7043',a:'e-flip',t:7100},
+  {n:'Mistrz',e:'🏅',c:'#ec407a',a:'e-wobble',t:8600},
+  {n:'Pro',e:'🏆',c:'#ffc107',a:'e-sparkle',t:10000},
+];
+const LT = LEAGUES.map(l => l.t);
+const COMMON_EMO = ['😂','😎','🔥','😭','🤡'];
+const EMO_CLS = {}; COMMON_EMO.forEach(e => EMO_CLS[e] = 'e-wig'); LEAGUES.forEach(l => EMO_CLS[l.e] = l.a);
+const BOTS = ['Bolek','Kasia','Marek','Zuzia','Tomek','Ewa'];
+const PRESTIGE = 1000, MAXP = 3, LEGEND = 21000;
+const MIN_BID = 100, MAX_BID = 120, BID_STEP = 10, WIN_SCORE = 1000;
+const HAND = 7, NP = 3;
+const DEV_LOGIN = 'igor_sk0q', DEV_PASS = 'Igor123';
+
+// ---------- zapis ----------
+const defs = () => ({coins:100,elo:0,games:0,wins:0,losses:0,streak:0,best:0,pts:0,daily:-1,
+  card:'kielbaska',bg:'classic',trophies:{},unlocked:['kielbaska'],owned:['classic']});
+function load(){ try { return {...defs(), ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch(e){ return defs(); } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+let S = load();
+let tab = 'play', G = null, devOn = false;
+
+const tro = id => S.trophies[id] || 0;
+const prest = id => Math.min(MAXP, Math.floor(tro(id) / PRESTIGE));
+const total = () => Object.values(S.trophies).reduce((a,b) => a + b, 0);
+function leagueOf(elo){ let i = 0; for (let k = 0; k < LT.length; k++) if (elo >= LT[k]) i = k; return i; }
+const lIdx = () => leagueOf(S.elo);
+const isPro = () => lIdx() === 7;
+function tierOf(elo){ const li = leagueOf(elo); if (li === 7) return -1; const span = (LT[li+1] - LT[li]) / 3; return Math.min(2, Math.floor((elo - LT[li]) / span)); }
+// Emotki: wspólne + animowana emotka każdej rangi, którą gracz osiągnął.
+const emoList = () => [...COMMON_EMO, ...LEAGUES.slice(0, lIdx() + 1).map(l => l.e)];
+function unlockCheck(){ if (total() >= LEGEND && !S.unlocked.includes('krol')) S.unlocked.push('krol'); }
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1900); }
+function setSkin(c){ document.documentElement.style.setProperty('--skin', c); }
+setSkin(CARDS.find(c => c.id === S.card).color);
+
+// ---------- talia ----------
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const same = (a,b) => a.s === b.s && a.r === b.r;
+const ptsOf = cards => cards.reduce((s,c) => s + PTS[c.r], 0);
+const nextSeat = p => (p + 1) % NP;
+const cKey = c => `${c.s}${c.r}`;
+// Układ ręki: kolor od najlepszego meldunku (♥ ♦ ♣ ♠), w kolorze od najwyższej karty (As) do najniższej (9).
+const sortHand = h => h.slice().sort((a,b) => (a.s - b.s) || (b.r - a.r));
+
+function newRound(dealer){
+  const deck = [];
+  for (let s = 0; s < 4; s++) for (let r = 0; r < 6; r++) deck.push({s, r});
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  const hands = [];
+  for (let p = 0; p < NP; p++) hands.push(deck.slice(p * HAND, (p + 1) * HAND));
+  return {dealer, hands, talon: deck.slice(NP * HAND), phase: 'bid',
+    bid: {val: 0, who: -1}, passed: [false,false,false], bidTurn: nextSeat(dealer),
+    giveQueue: [], say: ['','',''], table: [null,null,null], pts: [0,0,0],
+    leader: -1, current: -1, trump: null, collect: false, event: '', sweep: -1};
+}
+
+// ---------- licytacja ----------
+function botMax(R, p){
+  const hp = ptsOf(R.hands[p]);
+  return Math.max(MIN_BID, Math.min(MAX_BID, MIN_BID + Math.floor((hp - 10) / 2)));
+}
+const nextBidVal = R => R.bid.val ? R.bid.val + BID_STEP : MIN_BID;
+
+function biddingTick(){
+  if (!G || G.R.phase !== 'bid') return;
+  const R = G.R, g = G;
+  const eligible = [0,1,2].filter(i => !R.passed[i] && i !== R.bid.who);
+  if (R.bid.val >= MAX_BID || eligible.length === 0) {
+    if (R.bid.who < 0) {
+      R.event = 'Nikt nie licytował - nowe rozdanie';
+      G.seen = new Set(); G.R = newRound(nextSeat(R.dealer)); render();
+      setTimeout(() => { if (G === g) biddingTick(); }, 1400);
+      return;
+    }
+    return startExchange();
+  }
+  let t = R.bidTurn;
+  for (let k = 0; k < NP && !eligible.includes(t); k++) t = nextSeat(t);
+  R.bidTurn = t;
+  if (t === 0) { render(); return; }
+  const next = nextBidVal(R);
+  if (next <= botMax(R, t) && next <= MAX_BID) { R.bid = {val: next, who: t}; R.say[t] = `licytuje ${next}`; }
+  else { R.passed[t] = true; R.say[t] = 'pas'; }
+  R.bidTurn = nextSeat(t);
+  render();
+  setTimeout(() => { if (G === g) biddingTick(); }, 750);
+}
+function humanBid(){
+  if (!G || G.R.phase !== 'bid' || G.R.bidTurn !== 0) return;
+  const R = G.R, next = nextBidVal(R);
+  R.bid = {val: next, who: 0}; R.say[0] = `licytuje ${next}`; R.bidTurn = 1;
+  const g = G; render();
+  setTimeout(() => { if (G === g) biddingTick(); }, 450);
+}
+function humanPass(){
+  if (!G || G.R.phase !== 'bid' || G.R.bidTurn !== 0) return;
+  const R = G.R; R.passed[0] = true; R.say[0] = 'pas'; R.bidTurn = 1;
+  const g = G; render();
+  setTimeout(() => { if (G === g) biddingTick(); }, 450);
+}
+
+// ---------- wymiana ----------
+function startExchange(){
+  const R = G.R, w = R.bid.who;
+  R.hands[w].push(...R.talon); R.talon = [];
+  R.event = `${G.names[w]} bierze talon za ${R.bid.val}`;
+  R.phase = 'give';
+  if (w === 0) { R.giveQueue = [1, 2]; render(); return; }
+  const sorted = R.hands[w].slice().sort((a,b) => PTS[a.r] - PTS[b.r] || Math.random() - .5);
+  const give = [sorted[0], sorted[1]];
+  const targets = [nextSeat(w), nextSeat(nextSeat(w))];
+  give.forEach((c, i) => {
+    R.hands[w].splice(R.hands[w].findIndex(x => same(x, c)), 1);
+    R.hands[targets[i]].push(c);
+  });
+  R.event = `${G.names[w]} oddał po karcie`;
+  startPlay();
+}
+function giveTo(c){
+  if (!G || G.R.phase !== 'give' || G.R.bid.who !== 0 || !G.R.giveQueue.length) return;
+  const R = G.R, idx = R.hands[0].findIndex(x => same(x, c)), target = R.giveQueue.shift();
+  R.hands[0].splice(idx, 1); R.hands[target].push(c);
+  R.event = `Dajesz kartę: ${G.names[target]}`;
+  if (!R.giveQueue.length) startPlay(); else render();
+}
+function startPlay(){
+  const R = G.R;
+  R.phase = 'play'; R.leader = R.current = R.bid.who;
+  R.event = R.event && R.event.startsWith('Ostatnia') ? R.event : `${G.names[R.leader]} zaczyna`;
+  render(); step();
+}
+
+// ---------- lewa ----------
+function legal(R, p){
+  const hand = R.hands[p], lead = R.table[R.leader];
+  if (!lead || R.collect) return hand.slice();
+  const f = hand.filter(c => c.s === lead.s);
+  return f.length ? f : hand.slice();
+}
+function play(R, p, c){
+  if (R.collect || p !== R.current || !legal(R, p).some(x => same(x, c))) return false;
+  const h = R.hands[p]; h.splice(h.findIndex(x => same(x, c)), 1);
+  R.table[p] = c;
+  if (p === R.leader && (c.r === 2 || c.r === 3)) {
+    const partner = {s: c.s, r: c.r === 3 ? 2 : 3};
+    if (R.hands[p].some(x => same(x, partner))) {
+      R.pts[p] += MARR[c.s]; R.trump = c.s; R.event = `Małżeństwo ${SUITS[c.s]} +${MARR[c.s]}`;
+    }
+  }
+  if (R.table.every(x => x)) R.collect = true; else R.current = nextSeat(p);
+  return true;
+}
+function beats(c, b, t){
+  if ((c.s === t) !== (b.s === t)) return c.s === t;
+  if (c.s !== b.s) return false;
+  return c.r > b.r;
+}
+function winner(R){
+  let best = R.leader;
+  for (let i = 0; i < NP; i++) { const c = R.table[i]; if (c && beats(c, R.table[best], R.trump)) best = i; }
+  return best;
+}
+function collect(R){
+  const w = winner(R);
+  R.pts[w] += R.table.reduce((s,c) => s + (c ? PTS[c.r] : 0), 0);
+  if (R.hands.every(h => !h.length)) { R.pts[w] += 10; R.event = 'Ostatnia lewa +10'; }
+  R.table = [null,null,null]; R.leader = R.current = w; R.collect = false; R.sweep = -1;
+}
+const roundOver = R => R.phase === 'play' && !R.collect && R.hands.every(h => !h.length);
+function botChoose(R, p, skill){
+  const moves = legal(R, p), lead = R.table[R.leader];
+  if (skill <= 0 && Math.random() < .5) return pick(moves);
+  if (!lead) return skill >= 2 ? moves.slice().sort((a,b) => PTS[b.r] - PTS[a.r])[0] : pick(moves);
+  const best = R.table[winner(R)];
+  const tp = R.table.reduce((s,c) => s + (c ? PTS[c.r] : 0), 0);
+  const win = moves.filter(c => beats(c, best, R.trump)).sort((a,b) => PTS[a.r] - PTS[b.r]);
+  if (win.length && (tp >= 10 || skill >= 2)) return win[0];
+  return moves.slice().sort((a,b) => PTS[a.r] - PTS[b.r])[0];
+}
+
+// ---------- rozgrywka ----------
+function startMatch(mode){
+  const names = ['Ty', ...BOTS.slice().sort(() => Math.random() - .5).slice(0, NP - 1)];
+  const bg = BGS.find(b => b.id === S.bg) || BGS[0];
+  G = {mode, names, skill: mode === 'ranked' ? Math.floor(lIdx() / 2) : 1,
+       totals: [0,0,0], round: 1, R: newRound(Math.floor(Math.random() * NP)), busy: false, over: false,
+       bub: {}, seen: new Set(), bg};
+  $('#game').style.setProperty('--bgA', bg.a);
+  $('#game').style.setProperty('--bgB', bg.b);
+  $('#game').hidden = false;
+  $('#gtitle').textContent = mode === 'ranked' ? 'Ranking' : '1 vs 1 vs 1';
+  render();
+  setTimeout(() => { if (G) biddingTick(); }, 400);
+}
+function step(){
+  if (!G || G.over || G.busy || G.R.phase !== 'play') return;
+  const g = G, R = g.R;
+  if (R.collect) {
+    G.busy = true;
+    R.sweep = winner(R); render();                       // karty uciekają do zwycięzcy
+    setTimeout(() => {
+      if (G !== g) return;
+      collect(R);
+      for (const k of [...g.seen]) if (k[0] === 't') g.seen.delete(k);
+      G.busy = false;
+      if (Math.random() < .35) botEmote(1 + Math.floor(Math.random() * 2));
+      after();
+    }, 650);
+    return;
+  }
+  if (R.current === 0) { render(); return; }
+  G.busy = true;
+  setTimeout(() => {
+    if (G !== g) return;
+    const p = R.current;
+    play(R, p, botChoose(R, p, g.skill)); G.busy = false; after();
+  }, 800);
+}
+function after(){
+  if (!G) return;
+  if (roundOver(G.R)) { endRound(); return; }
+  render(); step();
+}
+function endRound(){
+  const g = G, R = g.R, w = R.bid.who;
+  const lines = [];
+  for (let i = 0; i < NP; i++) {
+    if (i === w) {
+      if (R.pts[i] >= R.bid.val) { g.totals[i] += R.pts[i]; lines.push(`${g.names[i]} +${R.pts[i]}`); }
+      else { g.totals[i] -= R.bid.val; lines.push(`${g.names[i]} nie wbił ${R.bid.val} (-${R.bid.val})`); }
+    } else { g.totals[i] += R.pts[i]; lines.push(`${g.names[i]} +${R.pts[i]}`); }
+  }
+  R.event = lines.join(' · ');
+  render();
+  const best = Math.max(...g.totals);
+  if (best >= WIN_SCORE) { finish(g.totals.indexOf(best)); return; }
+  setTimeout(() => {
+    if (G !== g) return;
+    g.round++; g.seen = new Set(); g.R = newRound(nextSeat(R.dealer)); render();
+    setTimeout(() => { if (G === g) biddingTick(); }, 500);
+  }, 2800);
+}
+function botEmote(seat){
+  if (!G) return;
+  const g = G;
+  g.bub[seat] = pick(COMMON_EMO); render();
+  setTimeout(() => { if (G === g) { delete g.bub[seat]; render(); } }, 2200);
+}
+function tapCard(s, r){
+  if (!G || G.busy || G.over) return;
+  const R = G.R, c = {s, r};
+  if (R.phase === 'give') return giveTo(c);
+  if (R.phase !== 'play' || R.current !== 0 || R.collect) return;
+  if (!legal(R, 0).some(x => same(x, c))) return;
+  play(R, 0, c); after();
+}
+function sendEmo(e){
+  if (!G) return;
+  const g = G;
+  $('#modal').hidden = true;
+  g.bub[0] = e; render();
+  setTimeout(() => { if (G === g) { delete g.bub[0]; render(); } }, 2200);
+}
+function openEmotes(){
+  const all = [...COMMON_EMO, ...LEAGUES.map(l => l.e)], have = emoList();
+  const tiles = all.map(e => {
+    const ok = have.includes(e), lg = LEAGUES.find(l => l.e === e);
+    const ring = lg ? lg.c : '#ffffff';
+    return `<button class="etile ${ok ? '' : 'lock'}" ${ok ? `onclick="sendEmo('${e}')"` : 'disabled'} style="--ring:${ring}">
+      <span class="em-anim ${EMO_CLS[e]}">${e}</span>${ok ? '' : '<small>🔒</small>'}</button>`;
+  }).join('');
+  modal('Emotki', `<div class="emos">${tiles}</div><small style="color:var(--dim)">Emotki rang odblokowujesz, wchodząc w daną rangę.</small>`, [{t:'Zamknij'}]);
+}
+// Animacja odblokowania prestiżu: po kolei dla każdego nowego poziomu.
+function runPrestigeFx(ups, done){
+  let i = 0;
+  const next = () => { if (i >= ups.length) return done(); showPfx(ups[i++], next); };
+  next();
+}
+function showPfx(u, cb){
+  const c = CARDS.find(x => x.id === u.id);
+  const el = document.createElement('div');
+  el.id = 'pfx';
+  const colors = ['#ffd166','#ff6b6b','#6bcbff','#c084fc','#7dffb2','#ffffff'];
+  const conf = Array.from({length: 60}, (_, k) => `<i style="--x:${(Math.random()*100).toFixed(1)}vw;--d:${(Math.random()*0.9).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--c:${colors[k % 6]}"></i>`).join('');
+  const stars = Array.from({length: u.to}, (_, k) => `<span style="animation-delay:${(0.9 + k * 0.25).toFixed(2)}s">⭐</span>`).join('');
+  el.innerHTML = `<div class="pfx-bg"></div><div class="pfx-conf">${conf}</div>
+    <div class="pfx-card" style="--c:${c.color}"><div class="pfx-emo">${c.emoji}</div><div class="pfx-name">${c.name}</div></div>
+    <div class="pfx-title">PRESTIŻ ${u.to}</div>
+    <div class="pfx-stars">${stars}</div>
+    <button class="btn gold pfx-go">Super!</button>`;
+  document.body.appendChild(el);
+  let closed = false;
+  const close = () => { if (closed) return; closed = true; el.remove(); cb(); };
+  el.querySelector('.pfx-go').onclick = close;
+  setTimeout(close, 7000);
+}
+function finish(w){
+  G.over = true;
+  const won = w === 0, ranked = G.mode === 'ranked';
+  const ups = recordGame(won, G.totals[0], ranked);
+  const reward = ranked ? (won ? '+25 elo' : '-20 elo') : (won ? '+100 🏆' : '-80 🏆');
+  const scores = G.names.map((n, i) => `${n}: ${G.totals[i]}`).join('\n');
+  const mode = G.mode;
+  const show = () => modal(won ? '🏆 Wygrana!' : '😵 Przegrana', `${scores}\n\nNagroda: ${reward}`, [
+    {t:'Wyjdź', f: exitGame},
+    {t:'Jeszcze raz', p:true, f: () => startMatch(mode)},
+  ]);
+  if (ups.length) runPrestigeFx(ups, show); else show();
+}
+function exitGame(){ G = null; $('#game').hidden = true; $('#modal').hidden = true; renderTab(); }
+
+// Zwraca listę odblokowanych prestiży (dla animacji).
+function recordGame(won, points, ranked){
+  S.games++; S.pts += points;
+  if (won) { S.wins++; S.streak++; S.best = Math.max(S.best, S.streak); }
+  else { S.losses++; S.streak = 0; }
+  const ups = [];
+  if (ranked) S.elo = Math.max(0, S.elo + (won ? 25 : -20));
+  else {
+    const before = prest(S.card);
+    S.trophies[S.card] = Math.max(0, tro(S.card) + (won ? 100 : -80));
+    const after = prest(S.card);
+    for (let k = before + 1; k <= after; k++) ups.push({id: S.card, to: k});
+  }
+  S.coins += won ? 30 : 10;
+  unlockCheck(); save();
+  return ups;
+}
+
+// ---------- widok gry ----------
+const cardCls = c => `${c.s < 2 ? 'red' : 'blk'}`;
+const SUIT_PATH = [
+  'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+  'M12 2 L21 12 L12 22 L3 12 Z',
+  'M12 2a4.5 4.5 0 0 0-1.6 8.7A4.5 4.5 0 1 0 8.5 19h7a4.5 4.5 0 1 0-1.9-8.3A4.5 4.5 0 1 0 12 2zM10 19l-1 4h6l-1-4z',
+  'M12 2C9 6 3 9 3 14a4.5 4.5 0 0 0 8 2.8L10 21h4l-1-4.2A4.5 4.5 0 0 0 21 14c0-5-6-8-9-12z',
+];
+function faceOrPip(c){
+  if (c.r === 1 || c.r === 2 || c.r === 3) return `<div class="face">${RANKS[c.r]}</div>`;
+  const red = c.s < 2, gid = `g${c.s}${red ? 'r' : 'b'}`;
+  const hi = red ? '#ff6b6b' : '#5a5a6e', lo = red ? '#a80f1a' : '#0a0a12';
+  return `<div class="pip"><svg viewBox="0 0 24 24" class="sv"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></linearGradient></defs><path d="${SUIT_PATH[c.s]}" fill="url(#${gid})" stroke="rgba(0,0,0,.25)" stroke-width=".3"/></svg></div>`;
+}
+function cardHTML(c, extra = '', style = ''){
+  return `<div class="card ${cardCls(c)} ${extra}" ${style ? `style="${style}"` : ''}>
+    <div class="ix tl">${RANKS[c.r]}<i>${SUITS[c.s]}</i></div>
+    ${faceOrPip(c)}
+    <div class="ix br">${RANKS[c.r]}<i>${SUITS[c.s]}</i></div></div>`;
+}
+function animFor(key){
+  if (!G) return '';
+  if (G.seen.has(key)) return '';
+  G.seen.add(key);
+  return key[0] === 't' ? ' pop' : ' in';
+}
+function render(){
+  if (!G) return;
+  const R = G.R, n = NP;
+  const myPlay = R.phase === 'play' && R.current === 0 && !R.collect && !G.over;
+  const myGive = R.phase === 'give' && R.bid.who === 0 && R.giveQueue.length > 0;
+  const myBid = R.phase === 'bid' && R.bidTurn === 0 && !G.over;
+  const turnSeat = R.phase === 'play' ? R.current : (R.phase === 'bid' ? R.bidTurn : R.bid.who);
+  const lg = myPlay ? legal(R, 0) : [];
+  const seats = G.names.map((name, i) => {
+    const b = G.bub[i] ? `<div class="bub"><span class="em-anim ${EMO_CLS[G.bub[i]] || ''} bub-in" style="display:inline-block">${G.bub[i]}</span></div>` : '';
+    return `<div class="seat glass ${turnSeat === i && !G.over ? 'turn' : ''}">${b}
+      <div class="av">${['🙂','🤖','🦊'][i]}</div>
+      <b class="${R.dealer === i ? 'dealer' : ''}">${name}${R.dealer === i ? ' 🃏' : ''}</b>
+      <small>${G.totals[i]} pkt</small><em>${R.say[i] || ' '}</em></div>`;
+  }).join('');
+  const felt = Array.from({length: n}, (_, i) => {
+    const c = R.table[i];
+    if (!c) return `<div class="slot"><small>${R.hands[i].length} kart</small><div class="card ghost"></div></div>`;
+    const sw = R.sweep >= 0 ? ` sweep` : '';
+    const dir = R.sweep === 0 ? ['0','140px'] : R.sweep === 1 ? ['-120px','0'] : ['120px','0'];
+    const style = R.sweep >= 0 ? `--tx:${dir[0]};--ty:${dir[1]}` : '';
+    return `<div class="slot"><small>${R.hands[i].length} kart</small>${cardHTML(c, animFor('t' + i + cKey(c)) + sw, style)}</div>`;
+  }).join('');
+  let status;
+  if (G.over) status = '';
+  else if (R.phase === 'bid') status = myBid ? 'Licytacja: Twoja kolej' : `Licytuje: <em>${G.names[R.bidTurn]}</em>`;
+  else if (R.phase === 'give') status = myGive ? `Wybierz kartę dla: <em>${G.names[R.giveQueue[0]]}</em>` : `<em>${G.names[R.bid.who]}</em> rozdaje karty`;
+  else status = myPlay ? 'Twój ruch!' : R.collect ? 'Lewa zebrana…' : `Ruch: <em>${G.names[R.current]}</em>`;
+  const bidBar = myBid ? `<div class="bidbar">
+      <button class="btn gold" onclick="humanBid()">Licytuj ${nextBidVal(R)}</button>
+      <button class="btn" onclick="humanPass()">Pas</button></div>` : '';
+  const bidInfo = R.phase !== 'play' && R.bid.who >= 0 ? `<div class="bidinfo">Stawka: ${R.bid.val} (${G.names[R.bid.who]})</div>` : '';
+  const ev = R.event ? `<div class="ev">${R.event}</div>` : '';
+  const hand = sortHand(R.hands[0]).map(c => {
+    const ok = myGive || lg.some(x => same(x, c));
+    const anim = animFor('h' + cKey(c));
+    return cardHTML(c, `${ok ? 'legal' : 'off'}${anim}`, `animation-delay:${Math.min(8, R.hands[0].length) * 0}ms`)
+      .replace('<div class="card', `<div onclick="tapCard(${c.s},${c.r})" class="card`)
+      .replace(/<div onclick="tapCard\(\d,\d\)" class="card/, m => m);
+  }).join('');
+  $('#gbody').innerHTML = `
+    <div class="seats">${seats}</div>
+    <div class="felt">${felt}</div>
+    <div class="status">Runda ${G.round} · ${status}</div>
+    ${bidInfo}${bidBar}${ev}
+    <div class="hand">${hand}</div>
+    <button class="emo-btn" onclick="openEmotes()" aria-label="Emotki">😀</button>`;
+}
+
+// ---------- zakładki ----------
+function setTab(t){ tab = t; renderTab(); window.scrollTo(0, 0); }
+function renderTab(){
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  $('#view').innerHTML = {play: playHTML, cards: cardsHTML, ranked: rankedHTML, stats: statsHTML, settings: settingsHTML}[tab]();
+}
+function playHTML(){
+  const c = CARDS.find(x => x.id === S.card);
+  return `
+  <h1>Tysiąc Legends</h1>
+  <div class="top"><span>Karta: ${c.emoji} ${c.name}</span><span class="coins">🪙 ${S.coins}</span></div>
+  <p class="rules">24 karty (9–As), po 7 każdemu, 3 do talonu. Licytacja, talon dla zwycięzcy, po jednej karcie każdemu graczowi. Do 1000 pkt.</p>
+  <button class="mode glass" style="--c:#7c3aed" onclick="startMatch('three')"><b>1 vs 1 vs 1</b><span>Ty kontra dwóch botów · wygrana +100 🏆 / przegrana -80 🏆</span></button>
+  <button class="mode glass" style="--c:#ea580c" onclick="startMatch('ranked')"><b>Ranking</b><span>+25 elo za wygraną · -20 za przegraną</span></button>
+  <div class="panel glass"><button class="btn full" onclick="claimDaily()">🎁 Dzienna nagroda (+50 🪙)</button></div>`;
+}
+function claimDaily(){
+  const today = Math.floor(Date.now() / 86400000);
+  if (S.daily === today) return toast('Dzisiaj już odebrane');
+  S.daily = today; S.coins += 50; save(); toast('+50 🪙 odebrane!'); renderTab();
+}
+function cardsHTML(){
+  const items = CARDS.map(c => {
+    const un = S.unlocked.includes(c.id), p = prest(c.id), t = tro(c.id);
+    const prog = p >= MAXP ? 100 : (t - p * PRESTIGE) / PRESTIGE * 100;
+    let action = '';
+    if (!un && c.price < 0) action = `<small>Odblokuj: ${LEGEND} 🏆 łącznie (${total()}/${LEGEND})</small>`;
+    else if (!un) action = `<button class="btn" onclick="buyCard('${c.id}')">Kup za ${c.price} 🪙</button>`;
+    else if (S.card === c.id) action = `<button class="btn" disabled>Wybrana</button>`;
+    else action = `<button class="btn" onclick="selectCard('${c.id}')">Wybierz</button>`;
+    return `<div class="ct ${S.card === c.id ? 'sel' : ''}" style="--c:${c.color}">
+      <div class="em">${c.emoji}</div>
+      <b>${c.name}</b>
+      <small>${c.pat} · ${RARITY[c.rar]}</small>
+      <div class="stars">${'⭐'.repeat(p)}</div>
+      ${un ? `<div>🏆 ${t}</div><div class="bar"><i style="width:${prog}%"></i></div>
+        <small>${p >= MAXP ? 'Prestiż MAX' : `Prestiż ${p}/${MAXP} · do ${(p + 1) * PRESTIGE}`}</small>` : ''}
+      <div style="margin-top:auto;padding-top:8px">${action}</div>
+    </div>`;
+  }).join('');
+  return `<h1>Karty</h1><div class="top"><span></span><span>Łącznie: ${total()} 🏆</span></div><div class="grid">${items}</div>`;
+}
+function buyCard(id){
+  const c = CARDS.find(x => x.id === id);
+  if (c.price < 0 || S.unlocked.includes(id) || S.coins < c.price) return toast('Za mało monet');
+  S.coins -= c.price; S.unlocked.push(id); save(); toast(`Kupiono: ${c.name}`); renderTab();
+}
+function selectCard(id){
+  if (!S.unlocked.includes(id)) return;
+  S.card = id; setSkin(CARDS.find(c => c.id === id).color); save(); renderTab();
+}
+function rankedHTML(){
+  const li = lIdx(), L = LEAGUES[li], tier = tierOf(S.elo);
+  const tierTxt = tier < 0 ? '' : ' ' + ['I','II','III'][tier];
+  const next = li < 7 ? LT[li + 1] : null;
+  const list = LEAGUES.map((l, i) => `<div class="lg ${i === li ? 'on' : ''}">
+    <span class="em-anim ${l.a}" style="font-size:24px">${l.e}</span>${l.n}<span>od ${l.t} elo</span></div>`).join('');
+  const pct = next ? (S.elo - LT[li]) / (next - LT[li]) * 100 : 100;
+  return `<h1>Ranking</h1>
+  <div class="panel glass" style="text-align:center;background:linear-gradient(160deg,${L.c}99,#0b1026cc)">
+    <div class="em-anim ${L.a}" style="font-size:70px">${L.e}</div>
+    <b style="font-size:24px">${L.n}${tierTxt}</b>
+    <div>${S.elo} elo</div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <small>${next ? `Do następnej rangi: ${next - S.elo} elo` : 'Najwyższa ranga'}</small>
+  </div>
+  <div class="panel glass">${list}</div>
+  <div class="panel glass">
+    <b>Emotki (przycisk 😀 w grze)</b>
+    <div class="chips" style="margin:10px 0;display:flex;flex-wrap:wrap;gap:12px">${COMMON_EMO.map(e => `<span class="em-anim e-wig" style="font-size:26px">${e}</span>`).join('')}</div>
+    <div>${LEAGUES.map((l, i) => `<span class="em-anim ${l.a}" style="font-size:26px;margin-right:12px;${i > li ? 'opacity:.3;filter:grayscale(1)' : ''}">${l.e}</span>`).join('')}</div>
+    <small>Każda ranga ma swoją animowaną emotkę. Odblokowujesz ją po wejściu w rangę.</small>
+  </div>
+  <button class="btn gold full" onclick="startMatch('ranked')">Zagraj ranking</button>`;
+}
+function statsHTML(){
+  const wr = S.games ? Math.floor(S.wins * 100 / S.games) : 0;
+  const pres = CARDS.filter(c => prest(c.id) > 0).length;
+  const items = [
+    ['Rozegrane gry', S.games], ['Wygrane', S.wins], ['Przegrane', S.losses], ['Winrate', wr + '%'],
+    ['Najlepsza seria', S.best], ['Łączne punkty', S.pts], ['Pucharki', total() + ' 🏆'], ['Elo', S.elo],
+    ['Monety', S.coins + ' 🪙'], ['Karty z prestiżem', pres + '/' + CARDS.length],
+  ];
+  return `<h1>Statystyki</h1><div class="grid">${items.map(([k, v]) =>
+    `<div class="stat glass"><b>${v}</b><small>${k}</small></div>`).join('')}</div>`;
+}
+function settingsHTML(){
+  const bgs = BGS.map(b => {
+    const owned = S.owned.includes(b.id), active = S.bg === b.id;
+    const btn = active ? '<span>✓</span>' : owned
+      ? `<button class="btn" onclick="selectBg('${b.id}')">Ustaw</button>`
+      : `<button class="btn" onclick="buyBg('${b.id}')" ${S.coins < b.price ? 'disabled' : ''}>Kup</button>`;
+    return `<div class="bgrow"><i style="background:linear-gradient(${b.a},${b.b})"></i><span>${b.name}<br><small>${owned ? (active ? 'Aktywne' : 'Posiadane') : b.price + ' 🪙'}</small></span>${btn}</div>`;
+  }).join('');
+  return `<h1>Ustawienia</h1><div class="panel glass"><b>Kolor tła (sklep)</b>${bgs}</div>${devHTML()}`;
+}
+function buyBg(id){
+  const b = BGS.find(x => x.id === id);
+  if (S.owned.includes(id) || S.coins < b.price) return;
+  S.coins -= b.price; S.owned.push(id); save(); renderTab();
+}
+function selectBg(id){ if (S.owned.includes(id)) { S.bg = id; save(); renderTab(); } }
+
+function devHTML(){
+  if (!devOn) return `<div class="panel glass"><b>🛠️ Developer</b>
+    <div style="margin:10px 0"><input id="dl" placeholder="Login" autocomplete="off"></div>
+    <div style="margin-bottom:10px"><input id="dp" type="password" placeholder="Hasło"></div>
+    <div class="err" id="derr"></div>
+    <button class="btn gold full" onclick="devLogin()">Zaloguj</button></div>`;
+  const opts = CARDS.map(c => `<option value="${c.id}">${c.emoji} ${c.name} (${tro(c.id)} 🏆)</option>`).join('');
+  return `<div class="panel glass"><div class="row"><b>🛠️ Developer</b><button class="btn" onclick="devLogout()">Wyloguj</button></div>
+    <div style="margin:12px 0 4px">Pucharki na karcie</div>
+    <div class="row"><select id="dc">${opts}</select></div>
+    <div class="row" style="margin-top:8px"><input id="dt" type="number" placeholder="np. 2500"><button class="btn" onclick="devSetTrophies()">Ustaw</button></div>
+    <div style="margin:14px 0 4px">Ranking (elo)</div>
+    <div class="row"><input id="de" type="number" placeholder="np. 2200"><button class="btn" onclick="devSetElo()">Ustaw</button></div>
+    <div class="chips" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${LEAGUES.map((l, i) => `<button class="btn" onclick="devSetElo(${l.t + 100}, true)">${l.e} ${l.n}</button>`).join('')}</div>
+    <div style="margin-top:12px"><button class="btn full" onclick="devCoins()">+1000 🪙</button></div></div>`;
+}
+function devLogin(){
+  const l = $('#dl').value.trim(), p = $('#dp').value;
+  if (l === DEV_LOGIN && p === DEV_PASS) { devOn = true; renderTab(); toast('Zalogowano'); }
+  else $('#derr').textContent = 'Złe dane logowania';
+}
+function devLogout(){ devOn = false; renderTab(); }
+function devSetTrophies(){
+  const v = parseInt($('#dt').value, 10); if (isNaN(v)) return;
+  S.trophies[$('#dc').value] = Math.max(0, v); unlockCheck(); save(); renderTab();
+}
+function devSetElo(v, direct){
+  if (!direct) { v = parseInt($('#de').value, 10); if (isNaN(v)) return; }
+  S.elo = Math.max(0, v); save(); renderTab();
+}
+function devCoins(){ S.coins += 1000; save(); renderTab(); }
+
+// ---------- modal ----------
+function modal(title, body, actions){
+  $('#mtitle').textContent = title;
+  $('#mbody').innerHTML = body;
+  const act = $('#mact'); act.innerHTML = '';
+  actions.forEach(a => {
+    const b = document.createElement('button');
+    b.textContent = a.t; b.className = 'btn' + (a.p ? ' gold' : '');
+    b.onclick = () => { $('#modal').hidden = true; if (a.f) a.f(); };
+    act.append(b);
+  });
+  $('#modal').hidden = false;
+}
+
+renderTab();
+</script>
